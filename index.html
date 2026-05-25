@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-deck-id="dbc-xhs-swiss-original-editable" data-mobile-adaptation="desktop-default" data-template-edit-mode="slots">
+<html lang="zh-CN" data-deck-id="dbc-xhs-swiss-original-editable" data-mobile-adaptation="responsive" data-template-edit-mode="slots">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1809,6 +1809,102 @@
   .offer-type-card span{font-family:var(--mono);font-size:clamp(18px,1.1vw,26px);font-weight:600;color:var(--accent);letter-spacing:.14em}
   .offer-type-card b{font-size:clamp(25px,1.65vw,40px);line-height:1.22;font-weight:620;color:var(--text-primary)}
   .offer-type-card em{grid-column:2;font-style:normal;font-size:clamp(20px,1.18vw,30px);line-height:1.45;color:var(--text-secondary)}
+
+  /* ===== responsive reading layer: keep desktop layout, adapt touch devices ===== */
+  @media (max-width:900px){
+    html,body{height:100%;overflow:hidden;background:var(--paper)}
+    :root{--nav-safe-bottom:56px}
+    #deck{height:100dvh}
+    .slide{
+      width:100vw!important;height:100dvh!important;flex-basis:100vw!important;
+      padding:0!important;
+    }
+    .canvas-card{
+      width:100%!important;height:100dvh!important;
+      padding:18px 16px 42px!important;
+    }
+    .canvas-card .chrome-min{margin-bottom:18px!important}
+    .chrome-min{font-size:10px!important;letter-spacing:.12em;line-height:1.35!important}
+    .chrome-min .r{right:18px!important}
+    .chapter-label{font-size:11px!important}
+
+    .cover-clean .canvas-card{padding:34px 24px!important;justify-content:center!important}
+    .cover-title-wrap{max-width:100%!important;gap:28px!important}
+    .cover-title-wrap h1{font-size:clamp(42px,13vw,78px)!important;line-height:1.16!important}
+    .producer-placeholder{font-size:12px!important;line-height:1.45!important}
+
+    .toc-page{grid-template-columns:1fr!important;gap:22px!important;padding-top:24px!important}
+    .toc-page .section-kicker{grid-column:1!important;width:160px!important}
+    .toc-page h2{font-size:clamp(52px,18vw,92px)!important;line-height:1!important}
+    .toc-list{grid-column:1!important;gap:0!important}
+    .toc-list a{grid-template-columns:3.6em 1fr!important;gap:8px 12px!important;padding:10px 0!important}
+    .toc-list b{font-size:clamp(20px,6vw,30px)!important;line-height:1.18!important}
+    .toc-list em{grid-column:2;font-size:clamp(13px,3.6vw,16px)!important;line-height:1.35!important}
+
+    .section-page{justify-content:center!important;gap:18px!important}
+    .section-kicker{width:170px!important;font-size:12px!important;padding-top:12px!important;border-top-width:4px!important}
+    .section-page h2{white-space:normal!important;font-size:clamp(42px,13vw,76px)!important;line-height:1.12!important}
+    .section-page .section-text{grid-template-columns:1fr!important;max-width:100%!important;margin-top:16px!important;gap:10px!important}
+    .section-page .section-text p{font-size:clamp(16px,4.4vw,21px)!important;line-height:1.42!important}
+
+    .case-page,.image-page,.account-page{gap:10px!important}
+    .image-page{display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+    .case-head{gap:5px!important}
+    .case-head h2{white-space:normal!important;font-size:clamp(25px,7vw,34px)!important;line-height:1.14!important}
+    .image-page .case-head h2{font-size:clamp(25px,7vw,36px)!important;max-width:100%!important}
+    .case-body{grid-template-columns:1fr!important;grid-template-rows:auto auto!important;gap:10px!important;align-items:start!important;align-content:start!important}
+    .case-copy{grid-template-rows:auto auto!important;gap:8px!important;align-self:start!important}
+    .doc-text{gap:8px!important;overflow:visible!important}
+    .doc-text p,.case-copy .doc-text p{font-size:clamp(13px,3.65vw,16px)!important;line-height:1.38!important;margin:0 0 4px!important}
+    .doc-text p strong,.case-copy .doc-text p strong{min-width:5em!important}
+    .source-links{gap:9px!important;margin-top:4px!important;padding-top:8px!important}
+    .source-links .t-meta{font-size:10px!important}
+    .source-links a{font-size:12px!important;padding:.5em .7em!important}
+
+    .img-frame{border-radius:12px!important;box-shadow:0 10px 24px rgba(10,10,10,.12)!important}
+    .case-page .main-shot{height:auto!important;max-height:29dvh!important;width:100%!important;align-self:start!important;margin-block:0!important}
+    .image-page .main-shot{height:auto!important;max-height:62dvh!important;width:100%!important;align-self:start!important;margin-block:0!important}
+    .main-shot{height:auto!important;max-height:42dvh!important;width:100%!important}
+    .hero-shot{height:auto!important;max-height:56dvh!important;width:100%!important;align-self:start!important;margin-block:0!important}
+    .timeline-compare-shot{height:auto!important;max-height:62dvh!important}
+    .image-context-note{margin:6px auto 10px!important;max-width:100%!important}
+    .image-context-note p{font-size:clamp(13px,3.5vw,17px)!important;line-height:1.35!important}
+
+    .account-body{grid-template-rows:auto auto!important;gap:18px!important;align-content:start!important}
+    .account-text{max-width:100%!important}
+    .account-text p{font-size:clamp(15px,4.2vw,19px)!important;line-height:1.36!important}
+    .account-images{max-width:100%!important;gap:8px!important}
+    .account-page.count-1 .account-shot{height:auto!important;max-height:50dvh!important;width:100%!important;align-self:start!important;margin-block:0!important}
+    .account-page.count-2 .account-images{grid-template-columns:1fr!important}
+    .account-page.count-2 .account-shot{height:auto!important;max-height:30dvh!important;width:100%!important;align-self:start!important;margin-block:0!important}
+    .account-page.count-3 .account-images{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    .account-page.count-3 .account-shot{height:auto!important;max-height:22dvh!important;width:100%!important;align-self:start!important;margin-block:0!important}
+
+    .offer-type-grid{grid-template-columns:1fr!important;gap:14px!important}
+    .offer-type-card{grid-template-columns:2.8em 1fr!important;gap:8px 12px!important}
+    .offer-type-card b{font-size:clamp(20px,5.5vw,30px)!important}
+    .offer-type-card em{font-size:clamp(14px,3.8vw,17px)!important}
+
+    #hint{display:none!important}
+    #nav{bottom:max(10px,env(safe-area-inset-bottom))!important;gap:7px!important;max-width:88vw;overflow:hidden}
+    #nav .dot{width:5px!important;height:5px!important}
+    #nav .dot.active{width:16px!important}
+  }
+
+  @media (min-width:901px) and (max-width:1180px) and (orientation:portrait){
+    .slide{padding:3.4vh 4vw 6vh!important}
+    .canvas-card{padding:4vh 4.5vw 5.8vh!important}
+    .case-body{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr)!important;gap:2.4vh!important;align-items:start!important}
+    .case-head h2{white-space:normal!important;font-size:clamp(34px,5.8vw,58px)!important}
+    .case-copy .doc-text p{font-size:clamp(22px,2.8vw,30px)!important}
+    .main-shot{height:auto!important;max-height:47dvh!important}
+    .hero-shot{height:auto!important;max-height:68dvh!important}
+    .toc-page{grid-template-columns:1fr!important;gap:3vh!important}
+    .toc-list{grid-column:1!important}
+    .toc-list a{grid-template-columns:4em minmax(12em,1fr) 1fr!important}
+    .account-page.count-2 .account-images{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .account-page.count-2 .account-shot{height:min(34vh,calc(100vw * .32))!important}
+  }
 
 </style>
 </head>
