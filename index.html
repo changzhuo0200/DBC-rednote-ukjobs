@@ -88,7 +88,7 @@
   body.low-power canvas.ascii-bg{display:none!important}
 
   /* ============ Deck 容器 + 翻页 ============ */
-  #deck{position:fixed;inset:0;width:10000vw;height:100vh;display:flex;flex-wrap:nowrap;transition:transform .9s cubic-bezier(.77,0,.175,1);z-index:10;will-change:transform}
+  #deck{position:fixed;inset:0;width:10000vw;height:100vh;display:flex;flex-wrap:nowrap;transition:transform .62s cubic-bezier(.22,1,.36,1);z-index:10;will-change:transform}
   .slide{
     width:100vw;height:100vh;flex:0 0 100vw;
     position:relative;
@@ -617,6 +617,26 @@
   body.motion-ready [data-anim="right"]{transform:translateX(24px)}
   body.motion-ready [data-anim="line"]{opacity:0;transform:translateY(10px)}
   body.motion-ready [data-animate="pipeline"] [data-anim]{opacity:.15}
+  body.simple-motion [data-anim],
+  body.simple-motion [data-animate="pipeline"] [data-anim]{
+    opacity:0;
+    transform:translate3d(0,12px,0);
+    transition:
+      opacity .54s cubic-bezier(.22,1,.36,1),
+      transform .54s cubic-bezier(.22,1,.36,1);
+    will-change:opacity,transform;
+  }
+  body.simple-motion .slide.is-ready [data-anim]{
+    opacity:1!important;
+    transform:translate3d(0,0,0)!important;
+  }
+  body.simple-motion .slide.is-ready [data-anim]:nth-of-type(2){transition-delay:.05s}
+  body.simple-motion .slide.is-ready [data-anim]:nth-of-type(3){transition-delay:.09s}
+  body.simple-motion .slide.is-ready [data-anim]:nth-of-type(4){transition-delay:.13s}
+  @media (prefers-reduced-motion: reduce){
+    #deck{transition:none!important}
+    body.simple-motion [data-anim]{transition:none!important;opacity:1!important;transform:none!important}
+  }
   body.low-power #deck{transition:none!important}
   body.low-power *,
   body.low-power *::before,
@@ -3650,6 +3670,7 @@ refreshSwissDeck();
 function go(n){
   refreshSwissDeck();
   if(lock)return;
+  slides.forEach(s=>s.classList.remove('is-ready'));
   idx=Math.max(0,Math.min(total-1,n));
   window.__currentSlideIndex = idx;
   window.dispatchEvent(new CustomEvent('swiss-slide-change', {detail:{index:idx,total}}));
@@ -3659,8 +3680,8 @@ function go(n){
   const isDark = el.classList.contains('dark') || el.classList.contains('accent');
   document.body.classList.toggle('dark-bg', isDark);
   darkMode = isDark;
-  if(window.__playSlide) setTimeout(()=>window.__playSlide(idx), 450);
-  lock=true;setTimeout(()=>lock=false,700);
+  if(window.__playSlide) setTimeout(()=>window.__playSlide(idx), 120);
+  lock=true;setTimeout(()=>lock=false,520);
 }
 
 /* =============== ESC 索引视图 =============== */
@@ -3721,10 +3742,12 @@ addEventListener('keydown',e=>{
   if(e.key==='End')go(total-1);
 });
 
-let wheelTO=null,wheelAcc=0;
+let wheelTO=null,wheelAcc=0,wheelLast=0;
 addEventListener('wheel',e=>{
+  const now=performance.now();
   wheelAcc+=e.deltaY+e.deltaX;
-  if(Math.abs(wheelAcc)>50){
+  if(now-wheelLast>420 && Math.abs(wheelAcc)>86){
+    wheelLast=now;
     if(wheelAcc>0 && window.__pipeAdvance && window.__pipeAdvance()){
       wheelAcc=0;
     }else{
@@ -3739,7 +3762,7 @@ addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].client
 addEventListener('touchend',e=>{
   const dx=(e.changedTouches[0].clientX-tx);
   const dy=(e.changedTouches[0].clientY-ty);
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){
+  if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.25){
     if(dx<0 && window.__pipeAdvance && window.__pipeAdvance()) return;
     go(idx+(dx<0?1:-1));
   }
@@ -3753,9 +3776,45 @@ go(Number.isFinite(initialSlide) ? initialSlide : 0);
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>lucide.createIcons();</script>
 
+<script>
+/* Lightweight Apple-style reveal: no external animation engine, no per-template recipes. */
+(function(){
+  document.body.classList.remove('motion-ready');
+  document.body.classList.add('simple-motion');
+
+  function revealSlide(index){
+    const slides = [...document.querySelectorAll('#deck > .slide')];
+    slides.forEach((slide, i)=>{
+      slide.classList.toggle('is-ready', i === index);
+      if(i !== index){
+        slide.querySelectorAll('[data-anim]').forEach(el=>{
+          el.style.opacity='';
+          el.style.transform='';
+          el.style.transitionDelay='';
+        });
+      }
+    });
+    const active = slides[index];
+    if(!active) return;
+    active.querySelectorAll('[data-anim]').forEach((el, i)=>{
+      el.style.transitionDelay = Math.min(i * 45, 150) + 'ms';
+    });
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>active.classList.add('is-ready'));
+    });
+  }
+
+  window.__playSlide = revealSlide;
+  window.__pipeAdvance = window.__pipeAdvance || (()=>false);
+  revealSlide(window.__currentSlideIndex || 0);
+})();
+</script>
+
 <!-- Motion One 动效引擎 (与原模板一致) -->
 <script type="module">
+const SIMPLE_MOTION_MODE = true;
 let motion;
+if(!SIMPLE_MOTION_MODE){
 try {
   motion = await import('./assets/motion.min.js');
 } catch(e1) {
@@ -3766,6 +3825,7 @@ try {
     document.querySelectorAll('[data-anim]').forEach(el=>{el.style.opacity='1';el.style.transform='none'});
     document.querySelectorAll('[data-animate="pipeline"] [data-anim]').forEach(el=>el.style.opacity='1');
   }
+}
 }
 
 if(motion){
